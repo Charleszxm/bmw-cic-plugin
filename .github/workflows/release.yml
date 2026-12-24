@@ -1,0 +1,62 @@
+name: Publish CIC plugin release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to publish (e.g. v1.0.5cn)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify checksums and publish release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$TAG"
+          if [ ! -d "$dir" ]; then
+            echo "::error::Missing release directory: $dir"
+            exit 1
+          fi
+          shopt -s nullglob
+          manifests=("$dir"/*SHA256SUMS*.txt)
+          zips=("$dir"/*.zip)
+          if [ ${#zips[@]} -eq 0 ] || [ ${#manifests[@]} -eq 0 ]; then
+            echo "::error::Expected at least one ZIP and one SHA256SUMS manifest under $dir"
+            exit 1
+          fi
+          for z in "${zips[@]}"; do
+            sha=$(sha256sum "$z" | awk '{print $1}')
+            if ! grep -qi "$sha" "${manifests[@]}"; then
+              echo "::error::ZIP $z sha256 $sha not listed in checksum manifest"
+              exit 1
+            fi
+          done
+          assets=("${zips[@]}" "${manifests[@]}")
+          title="${TAG} - BMW CIC 插件安装包"
+          notes="${TAG}: BMW CIC 插件安装包（非商业社区免费分发，请保留包内 LICENSE）。"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${assets[@]}" --clobber
+            gh release edit "$TAG" --title "$title" --notes "$notes"
+            echo "Updated release: $TAG"
+          else
+            gh release create "$TAG" "${assets[@]}" --title "$title" --notes "$notes"
+            echo "Created release: $TAG"
+          fi
