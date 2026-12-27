@@ -1,22 +1,49 @@
 # BMW CIC 主机插件发布仓库
 
-集中发布 BMW CIC（C08–C1A）主机相关插件的成品安装包、SHA256 校验清单与说明文档。每个插件或版本独占一个子目录，并在 GitHub Releases 中发布对应附件与下载直链。
+集中发布 BMW CIC（C08–C1A）主机相关插件的成品安装包、SHA256 校验清单与说明文档。
+
+## 目录结构
+
+按插件分一级目录，每个插件下再按版本号分目录，每个版本目录内含安装包 ZIP、`*SHA256SUMS*.txt` 校验清单、许可与说明：
+
+```
+<插件名>/<版本号>/
+├── BMW-CIC-<插件>-Install-<版本号>.zip
+├── INSTALL_SHA256SUMS.txt
+├── LICENSE.txt
+└── README.md
+```
+
+当前插件目录：
+
+| 插件目录 | 说明 |
+| --- | --- |
+| [bmw-cic-SportData/](./bmw-cic-SportData/) | 运动模式水温/油温等车况数据插件 |
+
+> 旧布局（版本号直接位于仓库根目录）已迁移至对应插件目录；标签 `v1.0.4cn` 与已发布的 GitHub Release 下载直链保持不变。
 
 ## 发布索引
 
 | 插件 / 版本 | 说明 | 目录 | Release |
 | --- | --- | --- | --- |
-| Sport Data v1.0.4cn | 水温、油温等车况数据插件；基于官方 v1.0.4，菜单采用原厂 SID 3864「运动模式」，内置 B1203-490-1143A-Build72 HMI Profile | [v1.0.4cn/](./v1.0.4cn/) | `v1.0.4cn` |
+| Sport Data v1.0.4cn | 水温、油温等车况数据插件；基于官方 v1.0.4，菜单采用原厂 SID 3864「运动模式」，内置 B1203-490-1143A-Build72 HMI Profile | [bmw-cic-SportData/v1.0.4cn/](./bmw-cic-SportData/v1.0.4cn/) | `v1.0.4cn` |
 
 下载直链（Release 发布后生效）：
 `https://github.com/Charleszxm/bmw-cic-plugin/releases/download/v1.0.4cn/BMW-CIC-SportData-Install-v1.0.4cn.zip`
 
 ## 发布流程（自动化）
 
-新增版本时，把安装包 ZIP 与 `*SHA256SUMS*.txt` 放进以标签命名的目录（如 `v1.0.5cn/`），提交后打标签并推送：
+1. 在仓库根建插件目录（如 `bmw-cic-CarPlay/`），需要发布时在其下新建版本目录（如 `v1.0.0/`）。
+2. 将安装包 ZIP 与 `*SHA256SUMS*.txt` 放进该版本目录，提交到 `main`。
+3. 打标签并推送：
 
 ```
+# 版本号标签：工作流会在所有 <插件名>/<版本号> 中查找
 git tag v1.0.5cn
+git push origin main --tags
+
+# 若不同插件版本号可能重复，用带插件名的标签精确定位 <插件名>/<版本号>
+git tag bmw-cic-CarPlay-v1.0.0
 git push origin main --tags
 ```
 

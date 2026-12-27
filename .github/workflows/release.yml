@@ -4,10 +4,11 @@ on:
   push:
     tags:
       - 'v*'
+      - 'bmw-cic-*-v*'
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to publish (e.g. v1.0.5cn)'
+        description: 'Tag to publish (e.g. v1.0.5cn or bmw-cic-CarPlay-v1.0.0)'
         required: true
         type: string
 
@@ -30,16 +31,47 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          dir="$TAG"
-          if [ ! -d "$dir" ]; then
-            echo "::error::Missing release directory: $dir"
+          shopt -s nullglob
+
+          # 标签形态：
+          #   v1.0.4cn                  -> 在 <plugin>/v1.0.4cn 中查找（兼容旧根级 v1.0.4cn）
+          #   bmw-cic-CarPlay-v1.0.0    -> 精确定位 bmw-cic-CarPlay/v1.0.0
+          plugin=""
+          ver="$TAG"
+          if [[ "$TAG" == bmw-cic-*-v* ]]; then
+            plugin="${TAG%-v*}"
+            ver="v${TAG##*-v}"
+          fi
+
+          dirs=()
+          if [ -n "$plugin" ]; then
+            if [ -d "$plugin/$ver" ]; then
+              dirs=("$plugin/$ver")
+            else
+              echo "::error::Missing release directory: $plugin/$ver"
+              exit 1
+            fi
+          else
+            for d in */"$ver" "$TAG"; do
+              [ -d "$d" ] || continue
+              dirs+=("$d")
+            done
+          fi
+
+          if [ ${#dirs[@]} -eq 0 ]; then
+            echo "::error::Missing release directory for tag $TAG (expected <plugin>/$ver or $TAG)"
             exit 1
           fi
-          shopt -s nullglob
-          manifests=("$dir"/*SHA256SUMS*.txt)
-          zips=("$dir"/*.zip)
+          echo "Release directories: ${dirs[*]}"
+
+          zips=()
+          manifests=()
+          for d in "${dirs[@]}"; do
+            zips+=("$d"/*.zip)
+            manifests+=("$d"/*SHA256SUMS*.txt)
+          done
           if [ ${#zips[@]} -eq 0 ] || [ ${#manifests[@]} -eq 0 ]; then
-            echo "::error::Expected at least one ZIP and one SHA256SUMS manifest under $dir"
+            echo "::error::Expected at least one ZIP and one SHA256SUMS manifest under ${dirs[*]}"
             exit 1
           fi
           for z in "${zips[@]}"; do
@@ -49,9 +81,11 @@ jobs:
               exit 1
             fi
           done
+
           assets=("${zips[@]}" "${manifests[@]}")
-          title="${TAG} - BMW CIC 插件安装包"
-          notes="${TAG}: BMW CIC 插件安装包（非商业社区免费分发，请保留包内 LICENSE）。"
+          plugins=$(printf '%s\n' "${dirs[@]}" | cut -d/ -f1 | sort -u | paste -sd, -)
+          title="${TAG} - BMW CIC 插件安装包（${plugins}）"
+          notes="${TAG}: BMW CIC 插件安装包（${plugins}；非商业社区免费分发，请保留包内 LICENSE）。"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${assets[@]}" --clobber
             gh release edit "$TAG" --title "$title" --notes "$notes"
