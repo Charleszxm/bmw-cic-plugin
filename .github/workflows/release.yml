@@ -57,8 +57,6 @@ jobs:
           else
             for d in */"$ver" "$TAG"; do
               [ -d "$d" ] || continue
-              # publish/ 仅放 WorkBuddy 分享下载页，不参与 GitHub Release 资产扫描
-              [[ "$d" == publish/* ]] && continue
               dirs+=("$d")
             done
           fi
