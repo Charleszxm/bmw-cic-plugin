@@ -23,6 +23,16 @@
 
 > 旧布局（版本号直接位于仓库根目录）已迁移至对应插件目录；标签 `v1.0.4cn` 与已发布的 GitHub Release 下载直链保持不变。
 
+## WorkBuddy 分享下载页源目录
+
+`publish/<版本名>/` 存放通过 WorkBuddy「发布为应用」生成的对外分享下载页（含 `index.html` 与安装包），按统一约定放在对应 GitHub 项目下并纳入 Git，不放 WorkBuddyFile 草稿区；该目录不参与 GitHub Release 工作流。
+
+| 分享页面 | 本地源目录 | 线上链接 |
+| --- | --- | --- |
+| CIC运动模式安装包 | [publish/v1.0.4cn/](./publish/v1.0.4cn/) | https://cic-sport-data-cn.app.workbuddy.host/?sharecode=NJO3B4C6EE |
+
+> 另一个分享页「CIC CarPlay 安装包」的源目录在统一仓库 `CharlesZhou-unified/bmw-cic-CP_SD/publish/2026.12.24-E90-CN/`，遵循同一规则。
+
 ## 发布索引
 
 | 插件 / 版本 | 说明 | 目录 | Release |

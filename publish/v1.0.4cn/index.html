@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMW CIC 运动模式数据包 v1.0.4cn</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--fg:#eef1f6;--muted:#9aa3b2;--accent:#4da3ff;--code:#101319}
+  @media(prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--line:#e1e6ee;--fg:#1a2230;--muted:#5b6678;--accent:#1668dc;--code:#f0f3f8}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+  h1{font-size:26px;line-height:1.35;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+  .tag{display:inline-block;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:999px;padding:2px 11px;font-size:12px;font-weight:600;margin-bottom:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;margin:4px 8px 4px 0}
+  .btn.alt{background:transparent;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+  .meta{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:14px;margin-top:14px}
+  .meta dt{color:var(--muted)}
+  .meta dd{margin:0;word-break:break-all}
+  code{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+  h2{font-size:17px;margin:0 0 12px}
+  ol,ul{margin:0;padding-left:22px}
+  li{margin:6px 0}
+  .warn{border-left:3px solid var(--accent);padding-left:14px;color:var(--muted);font-size:14px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>BMW CIC 运动模式数据包 · v1.0.4cn</h1>
+  <p class="sub">基于官方 v1.0.4 的汉化打包版本 · 菜单采用原厂 SID 3864「运动模式」 · 实车验证固件 B1203-490-1143A Build 72</p>
+
+  <section class="card">
+    <span class="tag">免费非商业分享</span>
+    <h2>下载</h2>
+    <a class="btn" href="BMW-CIC-SportData-Install-v1.0.4cn.zip?sharecode=NJO3B4C6EE" download>下载安装包 ZIP（72,855 字节）</a>
+    <a class="btn alt" href="INSTALL_SHA256SUMS.txt?sharecode=NJO3B4C6EE" download>SHA256 校验清单</a>
+    <a class="btn alt" href="LICENSE.txt?sharecode=NJO3B4C6EE" download>许可证</a>
+    <dl class="meta">
+      <dt>ZIP SHA256</dt><dd><code>dba02a6b7d3ea99554046aa4f357c2394f0949a75a4dcd4a48ff6ae51eaad6d9</code></dd>
+      <dt>文件数</dt><dd>13 个文件（含 LICENSE、README、SDATA/ 与可选 profile）</dd>
+      <dt>适用车型</dt><dd>BMW E90 / N52 / CIC（C08–C1A），需 <code>REMOTE_HMI = aktiv</code></dd>
+      <dt>内置 HMI Profile</dt><dd><code>B1203-490-1143A-Build72</code>（其它固件自动安全降级）</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>安装步骤</h2>
+    <ol>
+      <li>将 ZIP 内 <code>BMW-CIC-SportData-Install</code> 文件夹下的全部文件拷贝到 FAT32 格式 U 盘根目录。</li>
+      <li>车辆通电、CIC 完全启动后，插入手套箱 USB 口。</li>
+      <li>等待 15–20 秒后拔盘（可在电脑确认 U 盘生成 <code>DONE</code>，内容为 <code>OK</code>）。</li>
+      <li>长按 CIC 音量旋钮约 25 秒重启。</li>
+      <li>在 iDrive 进入「车辆信息 → 运动模式」查看水温、油温等数据。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>许可与声明</h2>
+    <p class="warn">按 MITNC-NC-1.0 许可发布：允许完全免费的个人与非商业社区分享，禁止任何收费分发、收费安装、打包售卖或商业用途；转发时请保留包内 <code>LICENSE</code> 与本说明。软件按「现状」提供，不附带任何担保，改装与用车风险由使用者自行承担。</p>
+  </section>
+</main>
+</body>
+</html>
