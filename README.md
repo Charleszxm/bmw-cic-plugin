@@ -19,6 +19,7 @@
 | 插件目录 | 说明 |
 | --- | --- |
 | [bmw-cic-SportData/](./bmw-cic-SportData/) | 运动模式水温/油温等车况数据插件 |
+| [bmw-cic-CarPlay/](./bmw-cic-CarPlay/) | Apple CarPlay 插件（CPPlugin） |
 
 > 旧布局（版本号直接位于仓库根目录）已迁移至对应插件目录；标签 `v1.0.4cn` 与已发布的 GitHub Release 下载直链保持不变。
 
@@ -27,9 +28,11 @@
 | 插件 / 版本 | 说明 | 目录 | Release |
 | --- | --- | --- | --- |
 | Sport Data v1.0.4cn | 水温、油温等车况数据插件；基于官方 v1.0.4，菜单采用原厂 SID 3864「运动模式」，内置 B1203-490-1143A-Build72 HMI Profile | [bmw-cic-SportData/v1.0.4cn/](./bmw-cic-SportData/v1.0.4cn/) | `v1.0.4cn` |
+| CarPlay 2026.12.16_CN | 基于官方稳定版 2026.12.16 的中文版，无广告，仅替换两个 `.so` 的语言表，其余逐字节一致 | [bmw-cic-CarPlay/2026.12.16_CN/](./bmw-cic-CarPlay/2026.12.16_CN/) | `bmw-cic-CarPlay-2026.12.16_CN` |
 
 下载直链（Release 发布后生效）：
-`https://github.com/Charleszxm/bmw-cic-plugin/releases/download/v1.0.4cn/BMW-CIC-SportData-Install-v1.0.4cn.zip`
+- `https://github.com/Charleszxm/bmw-cic-plugin/releases/download/v1.0.4cn/BMW-CIC-SportData-Install-v1.0.4cn.zip`
+- `https://github.com/Charleszxm/bmw-cic-plugin/releases/download/bmw-cic-CarPlay-2026.12.16_CN/cic_install-2026.12.16_CN.zip`
 
 ## 发布流程（自动化）
 
@@ -44,6 +47,7 @@ git push origin main --tags
 
 # 若不同插件版本号可能重复，用带插件名的标签精确定位 <插件名>/<版本号>
 git tag bmw-cic-CarPlay-v1.0.0
+git tag bmw-cic-CarPlay-2026.12.16_CN
 git push origin main --tags
 ```
 

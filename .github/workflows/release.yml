@@ -4,11 +4,11 @@ on:
   push:
     tags:
       - 'v*'
-      - 'bmw-cic-*-v*'
+      - 'bmw-cic-*-*'
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to publish (e.g. v1.0.5cn or bmw-cic-CarPlay-v1.0.0)'
+        description: 'Tag to publish (e.g. v1.0.5cn or bmw-cic-CarPlay-2026.12.16_CN)'
         required: true
         type: string
 
@@ -34,14 +34,17 @@ jobs:
           shopt -s nullglob
 
           # 标签形态：
-          #   v1.0.4cn                  -> 在 <plugin>/v1.0.4cn 中查找（兼容旧根级 v1.0.4cn）
-          #   bmw-cic-CarPlay-v1.0.0    -> 精确定位 bmw-cic-CarPlay/v1.0.0
+          #   v1.0.4cn                           -> 在 <plugin>/v1.0.4cn 中查找（兼容旧根级 v1.0.4cn）
+          #   bmw-cic-CarPlay-2026.12.16_CN      -> 精确定位 bmw-cic-CarPlay/2026.12.16_CN
           plugin=""
           ver="$TAG"
-          if [[ "$TAG" == bmw-cic-*-v* ]]; then
-            plugin="${TAG%-v*}"
-            ver="v${TAG##*-v}"
-          fi
+          for p in bmw-cic-*; do
+            [ -d "$p" ] || continue
+            if [[ "$TAG" == "$p"-* ]] && [ ${#p} -gt ${#plugin} ]; then
+              plugin="$p"
+              ver="${TAG#"$p"-}"
+            fi
+          done
 
           dirs=()
           if [ -n "$plugin" ]; then
